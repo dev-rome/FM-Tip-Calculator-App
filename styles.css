@@ -1,6 +1,6 @@
 @font-face {
   font-family: "Space Mono";
-  src: url("/assets/fonts/SpaceMono-Bold.ttf") format("truetype");
+  src: url("./assets/fonts/SpaceMono-Bold.ttf") format("truetype");
   font-weight: 700;
   font-style: normal;
   font-display: swap;
@@ -55,6 +55,14 @@
   --spacing-200: 1rem;
   --spacing-100: 0.5rem;
   --spacing-0: 0;
+
+  /* Radius */
+  --radius-25: 1.5625rem;
+  --radius-15: 0.9375rem;
+  --radius-5: 0.3125rem;
+
+  /* Shadow */
+  --shadow-card: 0 2rem 2.6875rem rgb(79 166 175 / 20%);
 }
 
 *,
@@ -75,14 +83,351 @@ img {
   height: auto;
 }
 
+input,
+button {
+  font: inherit;
+  color: inherit;
+}
+
+fieldset {
+  border: 0;
+  min-width: 0;
+}
+
 body {
   background-color: var(--color-grey-200);
   font-family: var(--font-mono);
   font-size: var(--font-size-24);
   font-weight: var(--font-weight-bold);
+  line-height: 1.5;
   min-height: 100dvh;
   display: flex;
-  justify-content: center;
+  flex-direction: column;
   align-items: center;
-  line-height: 1.5;
+  gap: 2.5rem;
+  padding-top: 3.125rem;
+}
+
+main {
+  flex-grow: 1;
+  width: 100%;
+  display: grid;
+  justify-items: center;
+}
+
+/* ---------- Calculator card ---------- */
+
+.calculator {
+  width: 100%;
+  display: grid;
+  align-content: start;
+  gap: var(--spacing-400);
+  padding: 2.1875rem var(--spacing-300) var(--spacing-400);
+  background-color: var(--color-white);
+  border-radius: var(--radius-25) var(--radius-25) 0 0;
+  box-shadow: var(--shadow-card);
+}
+
+.calculator__inputs {
+  display: grid;
+  gap: var(--spacing-400);
+  padding-inline: var(--spacing-100);
+}
+
+/* ---------- Form fields ---------- */
+
+.field__header {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--spacing-100);
+  margin-bottom: var(--spacing-100);
+}
+
+.field__label,
+.field__error {
+  font-size: var(--font-size-16);
+}
+
+.field__label {
+  color: var(--color-grey-500);
+}
+
+.field__error {
+  color: var(--color-orange-400);
+  display: none;
+}
+
+.input {
+  width: 100%;
+  height: 3rem;
+  padding-inline: var(--spacing-200);
+  border: 2px solid transparent;
+  border-radius: var(--radius-5);
+  background-color: var(--color-grey-50);
+  background-repeat: no-repeat;
+  color: var(--color-green-900);
+  text-align: right;
+  cursor: pointer;
+  appearance: textfield;
+}
+
+.input::-webkit-inner-spin-button,
+.input::-webkit-outer-spin-button {
+  appearance: none;
+  margin: 0;
+}
+
+.input::placeholder {
+  color: var(--color-grey-300);
+  opacity: 1;
+}
+
+.input:hover,
+.input:focus {
+  border-color: var(--color-green-400);
+  outline: none;
+}
+
+.input--dollar {
+  background-image: url("./assets/images/icon-dollar.svg");
+  background-position: 1.0625rem center;
+}
+
+.input--person {
+  background-image: url("./assets/images/icon-person.svg");
+  background-position: 0.9375rem center;
+}
+
+/* Centre the word "Custom" like the other buttons; typed numbers align right */
+.input--custom:placeholder-shown {
+  padding-inline: 0;
+  text-align: center;
+}
+
+.input--custom::placeholder {
+  color: var(--color-grey-550);
+}
+
+/* Entering 0 breaks min="1", which reveals the message without JavaScript */
+.input--person:out-of-range {
+  border-color: var(--color-orange-400);
+}
+
+.field:has(.input--person:out-of-range) .field__error {
+  display: block;
+}
+
+/* ---------- Tip options ---------- */
+
+.tips .field__label {
+  margin-bottom: var(--spacing-100);
+}
+
+.tips__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--spacing-200);
+}
+
+.tip-option {
+  position: relative;
+  cursor: pointer;
+}
+
+/* Hidden visually, but still focusable and announced by screen readers */
+.tip-option__input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.tip-option__label {
+  display: grid;
+  place-items: center;
+  height: 3rem;
+  border-radius: var(--radius-5);
+  background-color: var(--color-green-900);
+  color: var(--color-white);
+}
+
+.tip-option__input:checked + .tip-option__label {
+  background-color: var(--color-green-400);
+  color: var(--color-green-900);
+}
+
+.tip-option:hover .tip-option__label {
+  background-color: var(--color-green-200);
+  color: var(--color-green-900);
+}
+
+.tip-option__input:focus-visible + .tip-option__label,
+.reset:focus-visible {
+  outline: 3px solid var(--color-green-400);
+  outline-offset: 3px;
+}
+
+/* ---------- Results ---------- */
+
+.results {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-300);
+  padding: 1.875rem 1.375rem 1.8125rem var(--spacing-300);
+  border-radius: var(--radius-15);
+  background-color: var(--color-green-900);
+}
+
+.result {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--spacing-200);
+}
+
+.result__label {
+  flex-shrink: 0;
+  color: var(--color-white);
+  font-size: var(--font-size-16);
+}
+
+.result__unit {
+  display: block;
+  color: var(--color-grey-400);
+  font-size: var(--font-size-13);
+  line-height: 1.1875rem;
+}
+
+.result__amount {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  color: var(--color-green-400);
+  font-size: var(--font-size-32);
+  letter-spacing: -0.02em;
+  line-height: 2.9375rem;
+  text-align: right;
+}
+
+.reset {
+  height: 3rem;
+  margin-top: var(--spacing-100);
+  padding-top: 0.3125rem; /* nudges the text to its optical centre */
+  border: 0;
+  border-radius: var(--radius-5);
+  background-color: var(--color-green-400);
+  color: var(--color-green-900);
+  font-size: var(--font-size-20);
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.reset:hover {
+  background-color: var(--color-green-200);
+}
+
+.reset:disabled {
+  background-color: var(--color-green-750);
+  color: var(--color-green-800);
+  cursor: not-allowed;
+}
+
+/* ---------- Tablet: 640px and up ---------- */
+
+@media (min-width: 40rem) {
+  body {
+    justify-content: center;
+    padding-bottom: var(--spacing-1000);
+  }
+
+  main {
+    flex-grow: 0;
+  }
+
+  .calculator {
+    max-width: 38rem;
+    gap: 2.5rem;
+    padding: 3.375rem 4.75rem;
+    border-radius: var(--radius-25);
+  }
+
+  .calculator__inputs {
+    gap: var(--spacing-300);
+    padding-inline: 0;
+  }
+
+  .tips__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .results {
+    gap: var(--spacing-100);
+    padding: 2.6875rem var(--spacing-600);
+  }
+
+  .result__amount {
+    font-size: var(--font-size-48);
+    line-height: 4.4375rem;
+  }
+}
+
+/* ---------- Desktop: 960px and up ---------- */
+
+@media (min-width: 60rem) {
+  body {
+    gap: 5.4375rem;
+    /* The design sits slightly above centre, so the bottom gets more space */
+    padding-block: var(--spacing-600) 7.75rem;
+  }
+
+  .calculator {
+    max-width: 57.5rem;
+    grid-template-columns: minmax(0, 379fr) minmax(0, 413fr);
+    align-content: stretch;
+    gap: var(--spacing-600);
+    padding: var(--spacing-400);
+    padding-left: var(--spacing-600);
+  }
+
+  .calculator__inputs {
+    align-content: start;
+    gap: 2.5rem;
+    padding: 0.8125rem 0 var(--spacing-200);
+  }
+
+  .field__header {
+    margin-bottom: 0.375rem;
+  }
+
+  .tips .field__label {
+    margin-bottom: var(--spacing-200);
+  }
+
+  .tips__grid {
+    column-gap: 0.875rem;
+  }
+
+  .input {
+    padding-inline: 0.9375rem;
+  }
+
+  .results {
+    gap: var(--spacing-600);
+    padding: 3.25rem 2.5rem 2.5rem;
+  }
+
+  .result {
+    align-items: flex-end;
+  }
+
+  .result__unit {
+    line-height: 1.25rem;
+  }
+
+  .result__amount {
+    line-height: 1;
+  }
+
+  .reset {
+    margin-top: auto;
+  }
 }
