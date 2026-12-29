@@ -3,22 +3,156 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Frontend mentor tip calculator app" />
+    <meta
+      name="description"
+      content="Split a bill between friends and work out the tip and total per person."
+    />
     <link
       rel="icon"
       type="image/png"
       sizes="32x32"
-      href="./images/favicon-32x32.png"
+      href="./assets/images/favicon-32x32.png"
     />
     <link rel="stylesheet" href="styles.css" />
     <script src="main.js" defer></script>
     <title>Frontend Mentor | Tip calculator app</title>
   </head>
   <body>
+    <header>
+      <h1>
+        <img
+          src="./assets/images/logo.svg"
+          alt="Splitter"
+          width="87"
+          height="54"
+        />
+      </h1>
+    </header>
+
     <main>
-      <div>
-        <h1>Hello</h1>
-      </div>
+      <form class="calculator">
+        <div class="calculator__inputs">
+          <div class="field">
+            <div class="field__header">
+              <label class="field__label" for="bill">Bill</label>
+            </div>
+            <input
+              class="input input--dollar"
+              type="number"
+              id="bill"
+              name="bill"
+              min="0"
+              step="0.01"
+              inputmode="decimal"
+              placeholder="0"
+            />
+          </div>
+
+          <fieldset class="tips" id="tip-options">
+            <legend class="field__label">Select Tip %</legend>
+            <div class="tips__grid">
+              <label class="tip-option">
+                <input
+                  class="tip-option__input"
+                  type="radio"
+                  name="tip"
+                  value="5"
+                />
+                <span class="tip-option__label">5%</span>
+              </label>
+              <label class="tip-option">
+                <input
+                  class="tip-option__input"
+                  type="radio"
+                  name="tip"
+                  value="10"
+                />
+                <span class="tip-option__label">10%</span>
+              </label>
+              <label class="tip-option">
+                <input
+                  class="tip-option__input"
+                  type="radio"
+                  name="tip"
+                  value="15"
+                />
+                <span class="tip-option__label">15%</span>
+              </label>
+              <label class="tip-option">
+                <input
+                  class="tip-option__input"
+                  type="radio"
+                  name="tip"
+                  value="25"
+                />
+                <span class="tip-option__label">25%</span>
+              </label>
+              <label class="tip-option">
+                <input
+                  class="tip-option__input"
+                  type="radio"
+                  name="tip"
+                  value="50"
+                />
+                <span class="tip-option__label">50%</span>
+              </label>
+              <input
+                class="input input--custom"
+                type="number"
+                id="custom-tip"
+                name="custom-tip"
+                min="0"
+                step="any"
+                inputmode="decimal"
+                placeholder="Custom"
+                aria-label="Custom tip percentage"
+              />
+            </div>
+          </fieldset>
+
+          <div class="field">
+            <div class="field__header">
+              <label class="field__label" for="people">Number of People</label>
+              <p class="field__error" role="alert">Can’t be zero</p>
+            </div>
+            <input
+              class="input input--person"
+              type="number"
+              id="people"
+              name="people"
+              min="1"
+              inputmode="numeric"
+              placeholder="0"
+            />
+          </div>
+        </div>
+
+        <section class="results" aria-label="Results">
+          <div class="result">
+            <label class="result__label" for="tip-amount">
+              Tip Amount <span class="result__unit">/ person</span>
+            </label>
+            <output
+              class="result__amount"
+              id="tip-amount"
+              for="bill tip-options custom-tip people"
+              >$0.00</output
+            >
+          </div>
+          <div class="result">
+            <label class="result__label" for="total-amount">
+              Total <span class="result__unit">/ person</span>
+            </label>
+            <output
+              class="result__amount"
+              id="total-amount"
+              for="bill tip-options custom-tip people"
+              >$0.00</output
+            >
+          </div>
+          <button class="reset" type="reset" disabled>Reset</button>
+        </section>
+      </form>
     </main>
     <!-- <footer class="attribution">
     Challenge by <a href="https://www.frontendmentor.io?ref=challenge">Frontend Mentor</a>. 
