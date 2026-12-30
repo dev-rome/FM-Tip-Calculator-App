@@ -7,11 +7,9 @@
 }
 
 :root {
-  /* Neutral */
   --color-white: #fff;
   --color-black: #000;
 
-  /* Grey */
   --color-grey-600: #3d6666;
   --color-grey-550: #547878;
   --color-grey-500: #5e7a7d;
@@ -20,23 +18,18 @@
   --color-grey-200: #c5e4e7;
   --color-grey-50: #f3f9fa;
 
-  /* Green */
   --color-green-900: #00474b;
   --color-green-800: #085c61;
   --color-green-750: #0d686d;
   --color-green-400: #26c2ae;
   --color-green-200: #9fe8df;
 
-  /* Orange */
   --color-orange-400: #e17052;
 
-  /* Font-Family */
   --font-mono: "Space Mono", monospace;
 
-  /* Font-Weight */
   --font-weight-bold: 700;
 
-  /* Font-Size */
   --font-size-48: 3rem;
   --font-size-32: 2rem;
   --font-size-24: 1.5rem;
@@ -44,7 +37,6 @@
   --font-size-16: 1rem;
   --font-size-13: 0.813rem;
 
-  /* Spacing */
   --spacing-1600: 8rem;
   --spacing-1500: 7.5rem;
   --spacing-1200: 6rem;
@@ -56,12 +48,10 @@
   --spacing-100: 0.5rem;
   --spacing-0: 0;
 
-  /* Radius */
   --radius-25: 1.5625rem;
   --radius-15: 0.9375rem;
   --radius-5: 0.3125rem;
 
-  /* Shadow */
   --shadow-card: 0 2rem 2.6875rem rgb(79 166 175 / 20%);
 }
 
@@ -115,8 +105,6 @@ main {
   justify-items: center;
 }
 
-/* ---------- Calculator card ---------- */
-
 .calculator {
   width: 100%;
   display: grid;
@@ -133,8 +121,6 @@ main {
   gap: var(--spacing-400);
   padding-inline: var(--spacing-100);
 }
-
-/* ---------- Form fields ---------- */
 
 .field__header {
   display: flex;
@@ -217,8 +203,6 @@ main {
   display: block;
 }
 
-/* ---------- Tip options ---------- */
-
 .tips .field__label {
   margin-bottom: var(--spacing-100);
 }
@@ -266,8 +250,6 @@ main {
   outline: 3px solid var(--color-green-400);
   outline-offset: 3px;
 }
-
-/* ---------- Results ---------- */
 
 .results {
   display: flex;
@@ -331,8 +313,6 @@ main {
   cursor: not-allowed;
 }
 
-/* ---------- Tablet: 640px and up ---------- */
-
 @media (min-width: 40rem) {
   body {
     justify-content: center;
@@ -369,8 +349,6 @@ main {
     line-height: 4.4375rem;
   }
 }
-
-/* ---------- Desktop: 960px and up ---------- */
 
 @media (min-width: 60rem) {
   body {
